@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UC 3 · Modelagem de Sistemas — Prancheta de Aulas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F5EF;
+  --paper-deep:#EFEBE0;
+  --blueprint:#1E3A5F;
+  --blueprint-deep:#12233D;
+  --grid-line:rgba(30,58,95,.13);
+  --grid-line-soft:rgba(30,58,95,.07);
+  --amber:#E2953D;
+  --amber-deep:#B9701F;
+  --ink:#1F242B;
+  --slate:#5B6B7C;
+  --card:#FFFFFF;
+  --ok:#3E7B5C;
+  --mono:'IBM Plex Mono',monospace;
+  --display:'Space Grotesk',sans-serif;
+  --body:'IBM Plex Sans',sans-serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  line-height:1.55;
+  background-image:
+    linear-gradient(var(--grid-line-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line-soft) 1px, transparent 1px);
+  background-size:28px 28px;
+}
+a{color:inherit;}
+.container{max-width:980px;margin:0 auto;padding:0 28px;}
+
+/* ---------- NAV ---------- */
+.navbar{
+  position:sticky;top:0;z-index:50;
+  background:var(--blueprint-deep);
+  border-bottom:3px solid var(--amber);
+  color:#EAF0F6;
+}
+.navbar-inner{
+  max-width:980px;margin:0 auto;padding:10px 28px;
+  display:flex;align-items:center;gap:18px;
+}
+.navbar .brand{
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+  white-space:nowrap;color:var(--amber);font-weight:600;
+}
+.navbar-links{
+  display:flex;gap:2px;overflow-x:auto;flex:1;
+  scrollbar-width:thin;
+}
+.navbar-links::-webkit-scrollbar{height:4px;}
+.navbar-links::-webkit-scrollbar-thumb{background:var(--amber);}
+.navbar-links a{
+  font-family:var(--mono);font-size:11px;color:#B9C6D6;
+  text-decoration:none;white-space:nowrap;padding:6px 9px;
+  border-radius:3px;transition:.15s;
+}
+.navbar-links a:hover{background:rgba(226,149,61,.18);color:#fff;}
+
+/* ---------- COVER ---------- */
+.cover{
+  padding:86px 0 64px;position:relative;
+  border-bottom:1px solid var(--grid-line);
+}
+.stamp{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.12em;
+  color:var(--blueprint);border:1px solid var(--blueprint);
+  padding:5px 12px;border-radius:2px;background:#fff;
+}
+.stamp::before{content:'▣';color:var(--amber);}
+.cover h1{
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(34px,5.4vw,58px);
+  margin:22px 0 6px;color:var(--blueprint-deep);letter-spacing:-.01em;
+}
+.cover .sub{
+  font-size:18px;color:var(--slate);max-width:640px;margin:0 0 30px;
+}
+.cover-meta{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  border:1px solid var(--blueprint);border-radius:4px;overflow:hidden;
+  max-width:640px;background:#fff;
+}
+.cover-meta div{padding:14px 16px;border-right:1px solid var(--grid-line);}
+.cover-meta div:last-child{border-right:none;}
+.cover-meta .k{font-family:var(--mono);font-size:10px;color:var(--slate);letter-spacing:.1em;text-transform:uppercase;}
+.cover-meta .v{font-family:var(--display);font-size:17px;font-weight:600;color:var(--blueprint-deep);margin-top:4px;}
+
+.index-grid{
+  margin-top:40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;
+}
+.index-card{
+  background:#fff;border:1px solid var(--grid-line);border-left:3px solid var(--blueprint);
+  padding:11px 13px;border-radius:3px;text-decoration:none;color:var(--ink);
+  display:block;transition:.15s;
+}
+.index-card:hover{border-left-color:var(--amber);transform:translateX(2px);}
+.index-card .num{font-family:var(--mono);font-size:10px;color:var(--amber-deep);letter-spacing:.1em;}
+.index-card .ttl{font-family:var(--display);font-size:13.5px;font-weight:600;margin-top:3px;color:var(--blueprint-deep);}
+
+/* ---------- SLIDE (AULA) ---------- */
+.slide{
+  padding:64px 0 54px;
+  border-bottom:1px dashed var(--grid-line);
+  position:relative;
+}
+.slide:nth-child(even){background:linear-gradient(180deg,rgba(30,58,95,.025),transparent 40%);}
+.slide-head{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:24px;
+  flex-wrap:wrap;margin-bottom:22px;
+}
+.eyebrow{
+  font-family:var(--mono);font-size:12px;color:var(--amber-deep);
+  letter-spacing:.16em;text-transform:uppercase;font-weight:600;
+}
+.slide-head h2{
+  font-family:var(--display);font-size:clamp(24px,3.4vw,34px);
+  color:var(--blueprint-deep);margin:8px 0 10px;font-weight:700;letter-spacing:-.01em;
+}
+.objective{
+  font-size:15.5px;color:var(--slate);max-width:640px;
+}
+.big-num{
+  font-family:var(--display);font-size:64px;font-weight:700;
+  color:var(--paper-deep);-webkit-text-stroke:1.5px var(--blueprint);
+  color:transparent;line-height:1;user-select:none;
+}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 6px;}
+.tag{
+  font-family:var(--mono);font-size:10.5px;padding:4px 9px;border-radius:20px;
+  background:var(--blueprint);color:#EAF0F6;letter-spacing:.02em;
+}
+.tag.cap{background:var(--amber);color:#3A2408;}
+
+.content-block{margin:26px 0;}
+.content-block h3{
+  font-family:var(--display);font-size:17px;color:var(--blueprint-deep);
+  margin:0 0 10px;font-weight:600;
+  display:flex;align-items:center;gap:8px;
+}
+.content-block h3::before{content:'';width:14px;height:2px;background:var(--amber);display:inline-block;}
+.content-block p{margin:0 0 10px;font-size:15px;}
+.content-block ul{margin:0 0 8px;padding-left:20px;}
+.content-block li{margin-bottom:6px;font-size:15px;}
+.content-block li strong{color:var(--blueprint-deep);}
+
+/* example callout */
+.example{
+  background:#fff;border:1px solid var(--grid-line);border-left:4px solid var(--ok);
+  border-radius:4px;padding:16px 18px;margin:14px 0;
+  position:relative;
+}
+.example .ex-label{
+  font-family:var(--mono);font-size:10.5px;color:var(--ok);
+  letter-spacing:.12em;text-transform:uppercase;font-weight:600;
+  display:flex;align-items:center;gap:6px;margin-bottom:8px;
+}
+.example .ex-label::before{content:'✎';}
+.example p, .example li{font-size:14.5px;}
+.example table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px;}
+.example th,.example td{border:1px solid var(--grid-line);padding:6px 9px;text-align:left;}
+.example th{background:var(--paper-deep);font-family:var(--mono);font-size:11px;color:var(--blueprint-deep);}
+.example code, .content-block code{
+  font-family:var(--mono);background:var(--paper-deep);padding:1px 5px;border-radius:3px;font-size:13px;
+}
+.example pre{
+  font-family:var(--mono);font-size:12.5px;background:var(--blueprint-deep);color:#DCE7F2;
+  padding:12px 14px;border-radius:4px;overflow-x:auto;margin:6px 0 0;
+}
+
+/* two column */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:720px){.two-col{grid-template-columns:1fr;}}
+
+/* datasheet / ficha técnica footer of each slide */
+.datasheet{
+  margin-top:26px;border:1px solid var(--blueprint);border-radius:4px;overflow:hidden;
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+@media(max-width:720px){.datasheet{grid-template-columns:repeat(2,1fr);}}
+.datasheet div{padding:10px 13px;border-right:1px solid var(--grid-line);border-top:3px solid var(--blueprint);}
+.datasheet div:last-child{border-right:none;}
+.datasheet .k{font-family:var(--mono);font-size:9.5px;color:var(--slate);letter-spacing:.1em;text-transform:uppercase;}
+.datasheet .v{font-family:var(--body);font-size:13px;font-weight:600;color:var(--blueprint-deep);margin-top:4px;}
+
+/* rubric table slide */
+.rubric-table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px;}
+.rubric-table th,.rubric-table td{border:1px solid var(--grid-line);padding:10px 12px;text-align:left;vertical-align:top;}
+.rubric-table th{background:var(--blueprint);color:#fff;font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;}
+.rubric-table tr:nth-child(even) td{background:#fff;}
+.rubric-table tr:nth-child(odd) td{background:var(--paper-deep);}
+
+.steps-list{counter-reset:step;list-style:none;padding:0;margin:14px 0 0;}
+.steps-list li{
+  counter-increment:step;position:relative;padding:8px 0 8px 40px;font-size:15px;
+  border-bottom:1px dashed var(--grid-line);
+}
+.steps-list li:last-child{border-bottom:none;}
+.steps-list li::before{
+  content:counter(step);position:absolute;left:0;top:6px;
+  width:26px;height:26px;border-radius:50%;background:var(--blueprint);color:#fff;
+  font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;
+}
+
+/* footer */
+.foot{
+  padding:40px 0 70px;text-align:center;
+}
+.foot .stamp2{
+  display:inline-block;border:1px solid var(--blueprint);border-radius:4px;
+  padding:14px 24px;background:#fff;font-family:var(--mono);font-size:12px;color:var(--slate);
+}
+.foot .stamp2 b{color:var(--blueprint-deep);}
+
+.back-top{
+  position:fixed;right:18px;bottom:18px;z-index:60;
+  background:var(--amber);color:#3A2408;border:none;
+  width:42px;height:42px;border-radius:50%;font-size:16px;cursor:pointer;
+  box-shadow:0 3px 10px rgba(0,0,0,.25);font-family:var(--mono);
+  display:flex;align-items:center;justify-content:center;
+}
+@media(max-width:600px){
+  .slide-head{flex-direction:column;}
+  .big-num{font-size:44px;}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <span class="brand">UC3 · MODELAGEM</span>
+    <div class="navbar-links">
+      <a href="#capa">Capa</a>
+      <a href="#aula1">01 UX</a>
+      <a href="#aula2">02 Dados I</a>
+      <a href="#aula3">03 Dados II</a>
+      <a href="#aula4">04 UML</a>
+      <a href="#aula5">05 Ferramentas</a>
+      <a href="#aula6">06 Iniciativa</a>
+      <a href="#aula7">07 Tipos Modelagem</a>
+      <a href="#aula8">08 Interoperabilidade</a>
+      <a href="#aula9">09 Canvas</a>
+      <a href="#aula10">10 Regra Negócio</a>
+      <a href="#aula11">11 Requisitos I</a>
+      <a href="#aula12">12 Requisitos II</a>
+      <a href="#aula13">13 Autonomia</a>
+      <a href="#aula14">14 Projeto Final</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== CAPA ===================== -->
+<header class="cover" id="capa">
+  <div class="container">
+    <span class="stamp">CURSO TÉCNICO EM DESENVOLVIMENTO DE SISTEMAS</span>
+    <h1>UC 3 — Modelagem de Sistemas</h1>
+    <p class="sub">Prancheta de aulas: da experiência do usuário à modelagem de negócio, regras e requisitos — o conjunto de plantas que sustenta a construção de qualquer sistema.</p>
+    <div class="cover-meta">
+      <div><div class="k">Aulas</div><div class="v">14 encontros</div></div>
+      <div><div class="k">Carga horária</div><div class="v">≈ 40h</div></div>
+      <div><div class="k">Entrega final</div><div class="v">Projeto integrador</div></div>
+    </div>
+
+    <div class="index-grid">
+      <a class="index-card" href="#aula1"><div class="num">AULA 01</div><div class="ttl">Fundamentos de UX</div></a>
+      <a class="index-card" href="#aula2"><div class="num">AULA 02</div><div class="ttl">Organização de Dados I</div></a>
+      <a class="index-card" href="#aula3"><div class="num">AULA 03</div><div class="ttl">Organização de Dados II · PDCA</div></a>
+      <a class="index-card" href="#aula4"><div class="num">AULA 04</div><div class="ttl">Linguagem UML</div></a>
+      <a class="index-card" href="#aula5"><div class="num">AULA 05</div><div class="ttl">Ferramentas de Modelagem</div></a>
+      <a class="index-card" href="#aula6"><div class="num">AULA 06</div><div class="ttl">Iniciativa</div></a>
+      <a class="index-card" href="#aula7"><div class="num">AULA 07</div><div class="ttl">Tipos de Modelagem</div></a>
+      <a class="index-card" href="#aula8"><div class="num">AULA 08</div><div class="ttl">Conectividade e Interoperabilidade</div></a>
+      <a class="index-card" href="#aula9"><div class="num">AULA 09</div><div class="ttl">Canvas de Negócio</div></a>
+      <a class="index-card" href="#aula10"><div class="num">AULA 10</div><div class="ttl">Regra de Negócio</div></a>
+      <a class="index-card" href="#aula11"><div class="num">AULA 11</div><div class="ttl">Requisitos: RF e RNF</div></a>
+      <a class="index-card" href="#aula12"><div class="num">AULA 12</div><div class="ttl">Técnicas de Análise de Requisitos</div></a>
+      <a class="index-card" href="#aula13"><div class="num">AULA 13</div><div class="ttl">Autonomia</div></a>
+      <a class="index-card" href="#aula14"><div class="num">AULA 14</div><div class="ttl">Projeto Integrador</div></a>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== AULA 01 ===================== -->
+<section class="slide" id="aula1">
+  <div class="container">
+    <div class="slide-head">
+      <div>
+        <span class="eyebrow">Aula 01 · Item 1</span>
+        <h2>Fundamentos de User Experience (UX)</h2>
+        <p class="objective">Reconhecer os conceitos, princípios e a importância da experiência do usuário no desenvolvimento de sistemas.</p>
+        <div class="tags"><span class="tag cap">Reconhecer sistemas de interface para usuários (UX)</span></div>
+      </div>
+      <div class="big-num">01</div>
+    </div>
+
+    <div class="content-block">
+      <h3>UX x UI: duas coisas que andam juntas, mas não são a mesma</h3>
+      <p><strong>UX (User Experience)</strong> é a experiência completa do usuário ao interagir com um sistema: se ele entende o que fazer, se resolve seu problema com facilidade, se sente confiança. <strong>UI (User Interface)</strong> é a camada visual — botões, cores, ícones, tipografia. Um sistema pode ter uma UI bonita e uma UX ruim (bonito, mas confuso).</p>
+    </div>
+
+    <div class="content-block">
+      <h3>Os 10 princípios de usabilidade de Nielsen (visão geral)</h3>
+      <ul>
+        <li><strong>Visibilidade do status do sistema:</strong> o usuário sempre sabe o que está acontecendo.</li>
+        <li><strong>Correspondência com o mundo real:</strong> linguagem e ícones familiares ao usuário.</li>
+        <li><strong>Controle e liberdade:</strong> permitir desfazer/cancelar ações.</li>
+        <li><strong>Consistência e padrões:</strong> mesmos elementos se comportam do mesmo jeito.</li>
+        <li><strong>Prevenção de erros</strong> e <strong>reconhecimento em vez de memorização</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="content-block">
+      <h3>Persona, jornada do usuário e protótipos</h3>
+      <p>A <strong>persona</strong> é um personagem fictício que representa um perfil real de usuário. A <strong>jornada do usuário</strong> mapeia os passos, emoções e pontos de dor dessa persona ao usar o sistema. Os <strong>protótipos</strong> vão do rascunho em papel (baixa fidelidade) até a tela quase final navegável (alta fidelidade), usados para validar ideias antes de programar.</p>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Exemplo prático</div>
+      <p><strong>Cenário:</strong> app de agendamento de consultas odontológicas.</p>
+      <p><strong>Persona:</strong> Marina, 34 anos, mãe de dois filhos, usa o celular entre uma tarefa e outra, tem pouca paciência para telas com muitos campos.</p>
+      <p><strong>Heurística aplicada — Visibilidade do status:</strong> ao confirmar um agendamento, o app mostra uma barra de progresso "Passo 2 de 3" e uma mensagem "Consulta reservada, aguardando confirmação da clínica" — assim Marina nunca fica na dúvida se sua ação funcionou.</p>
+      <p><strong>Ponto de dor na jornada:</strong> Marina abandona o cadastro quando o formulário pede CPF do convênio logo na primeira tela — a equipe decide mover esse campo para depois da escolha do horário.</p>
+    </div>
+
+    <div class="datasheet">
+      <div><div class="k">Metodologia</div><div class="v">Expositiva + dinâmica de criação de persona</div></div>
+      <div><div class="k">Recursos</div><div class="v">Slides, exemplos reais, Figma</div></div>
+      <div><div class="k">Avaliação</div><div class="v">Persona + mapa de jornada</div></div>
+      <div><div class="k">Duração</div><div class="v">2h a 3h</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AULA 02 ===================== -->
+<section class="slide" id="aula2">
+  <div class="container">
+    <div class="slide-head">
+      <div>
+        <span class="eyebrow">Aula 02 · Itens 2.1 e 2.2</span>
+        <h2>Organização de Dados I — Análise e Checklist</h2>
+        <p class="objective">Analisar informações e dados de um projeto e aplicar roteiros de trabalho (checklists) no levantamento inicial.</p>
+        <div class="tags"><span class="tag cap">Identificar documentação técnica aplicada ao escopo do projeto</span></div>
+      </div>
+      <div class="big-num">02</div>
+    </div>
+
+    <div class="content-block">
+      <h3>Análise de informações e dados</h3>
+      <p>Antes de modelar qualquer sistema, é preciso reunir e entender as informações do negócio: quem são os usuários, quais processos já existem, quais problemas o sistema deve resolver. Essa análise vem de fontes como <strong>entrevistas</strong>, <strong>observação do dia a dia da operação</strong>, <strong>documentos já existentes</strong> (planilhas, manuais, formulários em papel) e <strong>dados históricos</strong> (relatórios, números de vendas, chamados de suporte).</p>
+    </div>
+
+    <div class="content-block">
+      <h3>Roteiro de trabalho (checklist)</h3>
+      <p>Um checklist é o roteiro que garante que nenhuma informação essencial seja esquecida durante o levantamento. Ele padroniza o trabalho da equipe e serve como evidência do que já foi coberto na análise.</p>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Exemplo prático</div>
+      <p><strong>Cenário:</strong> levantamento inicial para um sistema de agendamento de consultas.</p>
+      <table>
+        <tr><th>#</th><th>Item do checklist</th><th>Status</th></tr>
+        <tr><td>1</td><td>Quem são os perfis de usuário do sistema? (paciente, recepcionista, dentista)</td><td>✔ Concluído</td></tr>
+        <tr><td>2</td><td>Como o agendamento é feito hoje? (telefone, WhatsApp, papel)</td><td>✔ Concluído</td></tr>
+        <tr><td>3</td><td>Existe algum sistema legado a integrar?</td><td>◻ Pendente</td></tr>
+        <tr><td>4</td><td>Quais dados são obrigatórios no cadastro do paciente?</td><td>✔ Concluído</td></tr>
+        <tr><td>5</td><td>Há regras de reagendamento/cancelamento?</td><td>◻ Pendente</td></tr>
+      </table>
+    </div>
+
+    <div class="datasheet">
+      <div><div class="k">Metodologia</div><div class="v">Estudo de caso + construção coletiva</div></div>
+      <div><div class="k">Recursos</div><div class="v">Modelo de checklist, quadro</div></div>
+      <div><div class="k">Avaliação</div><div class="v">Checklist aplicado a um cenário</div></div>
+      <div><div class="k">Duração</div><div class="v">2h a 3h</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AULA 03 ===================== -->
+<section class="slide" id="aula3">
+  <div class="container">
+    <div class="slide-head">
+      <div>
+        <span class="eyebrow">Aula 03 · Itens 2.3, 2.4 e 2.5</span>
+        <h2>Organização de Dados II — Métodos, Técnicas e PDCA</h2>
+        <p class="objective">Organizar os dados coletados para análise e aplicar o ciclo PDCA como método de melhoria contínua na modelagem.</p>
+        <div class="tags"><span class="tag cap">Identificar documentação técnica aplicada ao escopo do projeto</span></div>
+      </div>
+      <div class="big-num">03</div>
+    </div>
+
+    <div class="content-block">
+      <h3>Organização de dados para análise</h3>
+      <p>Dados soltos (respostas de entrevistas, anotações, prints) precisam ser agrupados por tema (ex.: "problemas de cadastro", "problemas de agendamento") para virarem informação útil à modelagem.</p>
+    </div>
+
+    <div class="content-block">
+      <h3>Métodos e técnicas de trabalho</h3>
+      <ul>
+        <li><strong>Brainstorming:</strong> geração livre de ideias em grupo, sem julgamento inicial.</li>
+        <li><strong>5W2H:</strong> What, Why, Where, When, Who, How, How much — organiza um plano de ação respondendo a essas 7 perguntas.</li>
+        <li><strong>Matriz GUT:</strong> prioriza problemas por Gravidade, Urgência e Tendência (nota de 1 a 5 em cada, multiplicadas).</li>
+      </ul>
+    </div>
+
+    <div class="content-block">
+      <h3>Ciclo PDCA</h3>
+      <p><strong>P</strong>lan (planejar) → <strong>D</strong>o (executar) → <strong>C</strong>heck (verificar) → <strong>A</strong>ct (agir/corrigir). É um ciclo contínuo de melhoria aplicável tanto à gestão do projeto quanto à própria qualidade do modelo do sistema.</p>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Exemplo prático</div>
+      <p><strong>5W2H aplicado à funcionalidade "Login social":</strong></p>
+      <table>
+        <tr><th>Pergunta</th><th>Resposta</th></tr>
+        <tr><td>What (o quê)</td><td>Permitir login com Google/Facebook</td></tr>
+        <tr><td>Why (por quê)</td><td>Reduzir abandono no cadastro</td></tr>
+        <tr><td>Who (quem)</td><td>Equipe de back-end</td></tr>
+        <tr><td>How much (quanto)</td><td>Sem custo adicional, API gratuita</td></tr>
+      </table>
+      <p style="margin-top:10px;"><strong>PDCA aplicado a chamados de suporte repetidos:</strong> <em>Plan</em> — identificar que 40% dos chamados são sobre senha esquecida; <em>Do</em> — implementar recuperação de senha por e-mail; <em>Check</em> — medir chamados no mês seguinte; <em>Act</em> — se ainda houver dúvidas, adicionar um tutorial na tela de login.</p>
+    </div>
+
+    <div class="datasheet">
+      <div><div class="k">Metodologia</div><div class="v">Oficina prática de PDCA</div></div>
+      <div><div class="k">Recursos</div><div class="v">Modelos 5W2H, matriz GUT, PDCA</div></div>
+      <div><div class="k">Avaliação</div><div class="v">Relatório com plano de ação PDCA</div></div>
+      <div><div class="k">Duração</div><div class="v">2h a 3h</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AULA 04 ===================== -->
+<section class="slide" id="aula4">
+  <div class="container">
+    <div class="slide-head">
+      <div>
+        <span class="eyebrow">Aula 04 · Item 3.1</span>
+        <h2>Técnicas de Modelagem — Linguagem UML</h2>
+        <p class="objective">Aplicar a linguagem UML (Unified Modeling Language) como padrão para representar sistemas.</p>
+        <div class="tags"><span class="tag cap">Aplicar linguagem de modelagem para os requisitos do sistema</span></div>
+      </div>
+      <div class="big-num">04</div>
+    </div>
+
+    <div class="content-block">
+      <h3>O que é UML e para que serve</h3>
+      <p>A UML é uma linguagem visual padronizada para representar a estrutura e o comportamento de um sistema, independente da linguagem de programação usada depois. Ela existe para que analistas, desenvolvedores e clientes "falem a mesma língua" ao discutir um sistema.</p>
+    </div>
+
+    <div class="content-block">
+      <h3>Diagramas estruturais x comportamentais</h3>
+      <ul>
+        <li><strong>Estruturais</strong> (o que o sistema É): diagrama de classes, de componentes, de implantação.</li>
+        <li><strong>Comportamentais</strong> (o que o sistema FAZ): diagrama de casos de uso, de sequência, de atividades.</li>
+      </ul>
+    </div>
+
+    <div class="content-block">
+      <h3>Diagrama de Casos de Uso</h3>
+      <p>Representa as funcionalidades do sistema (casos de uso, em elipses) e quem interage com elas (atores, bonecos-palito), ligados por linhas. É o primeiro diagrama a ser feito, pois nasce direto dos requisitos funcionais.</p>
+    </div>
+
+    <div class="content-block">
+      <h3>Diagrama de Classes (introdução)</h3>
+      <p>Representa as entidades do sistema (classes), seus atributos, métodos e os relacionamentos entre elas (associação, herança, composição).</p>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Exemplo prático</div>
+      <p><strong>Sistema:</strong> app de delivery de comida.</p>
+      <p><strong>Ator:</strong> Cliente &nbsp;→&nbsp; <strong>Casos de uso:</strong> "Buscar restaurante", "Adicionar item ao carrinho", "Realizar pedido", "Acompanhar entrega".</p>
+      <pre>Classe: Pedido
+- id: int
+- status: string
+- valorTotal: decimal
++ calcularTotal(): decimal
++ confirmar(): void
+
+Relacionamento: Pedido "1" —— "1..*" ItemPedido</pre>
+    </div>
+
+    <div class="datasheet">
+      <div><div class="k">Metodologia</div><div class="v">Expositiva + exercício de caso de uso</div></div>
+      <div><div class="k">Recursos</div><div class="v">Quadro, slides, exemplos de sistemas</div></div>
+      <div><div class="k">Avaliação</div><div class="v">Diagrama de casos de uso</div></div>
+      <div><div class="k">Duração</div><div class="v">2h a 3h</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AULA 05 ===================== -->
+<section class="slide" id="aula5">
+  <div class="container">
+    <div class="slide-head">
+      <div>
+        <span class="eyebrow">Aula 05 · Item 3.2</span>
+        <h2>Técnicas de Modelagem — Ferramentas</h2>
+        <p class="objective">Utilizar ferramentas digitais de apoio à modelagem de sistemas.</p>
+        <div class="tags"><span class="tag cap">Aplicar linguagem de modelagem para os requisitos do sistema</span></div>
+      </div>
+      <div class="big-num">05</div>
+    </div>
+
+    <div class="content-block">
+      <h3>Ferramentas de diagramação e colaboração</h3>
+      <p>Existem ferramentas específicas para UML (com validação de sintaxe) e ferramentas livres de diagramação, mais flexíveis para brainstorm visual.</p>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Exemplo prático — comparativo de ferramentas</div>
+      <table>
+        <tr><th>Ferramenta</th><th>Melhor uso</th></tr>
+        <tr><td>Draw.io / diagrams.net</td><td>Diagramas rápidos e gratuitos, qualquer tipo</td></tr>
+        <tr><td>Astah / StarUML</td><td>UML formal com validação de sintaxe</td></tr>
+        <tr><td>Lucidchart</td><td>Diagramas colaborativos em nuvem, times distribuídos</td></tr>
+        <tr><td>Miro / Whimsical</td><td>Brainstorm visual, jornada do usuário, Canvas</td></tr>
+        <tr><td>Figma</td><td>Protótipos de tela (UX/UI) navegáveis</td></tr>
+      </table>
+      <p style="margin-top:10px;"><strong>Boa prática:</strong> nomear os arquivos com versão e data (ex.: <code>diagrama-casos-uso_v2_2026-07-24.drawio</code>) e manter um repositório único e compartilhado da equipe.</p>
+    </div>
+
+    <div class="datasheet">
+      <div><div class="k">Metodologia</div><div class="v">Laboratório prático</div></div>
+      <div><div class="k">Recursos</div><div class="v">Computador, contas nas ferramentas</div></div>
+      <div><div class="k">Avaliação</div><div class="v">Diagrama digital exportado</div></div>
+      <div><div class="k">Duração</div><div class="v">2h a 3h</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AULA 06 ===================== -->
+<section class="slide" id="aula6">
+  <div class="container">
+    <div class="slide-head">
+      <div>
+        <span class="eyebrow">Aula 06 · Itens 4.1 e 4.2</span>
+        <h2>Iniciativa — Resultados e Formas de Demonstrar</h2>
+        <p class="objective">Compreender a postura de iniciativa profissional e sua relação com os resultados de um projeto de sistema.</p>
+      </div>
+      <div class="big-num">06</div>
+    </div>
+
+    <div class="content-block">
+      <h3>O que caracteriza a iniciativa</h3>
+      <p>Iniciativa é agir diante de uma necessidade antes de ser formalmente solicitado — identificar um problema, uma lacuna ou uma oportunidade de melhoria e propor (ou já encaminhar) uma solução.</p>
+    </div>
+
+    <div class="content-block">
+      <h3>Relação entre iniciativa e resultado</h3>
+      <p>Em projetos de modelagem, a iniciativa evita retrabalho: um profissional que percebe um requisito ambíguo e pergunta antes de modelar economiza horas de correção depois.</p>
+    </div>
+
+    <div class="content-block">
+      <h3>Formas de demonstrar iniciativa</h3>
+      <ul>
+        <li>Antecipar problemas (ex.: perceber uma regra de negócio conflitante antes da entrega).</li>
+        <li>Propor soluções, não apenas apontar erros.</li>
+        <li>Comunicação proativa com o time e o cliente.</li>
+        <li>Buscar aprendizado por conta própria quando falta domínio de uma ferramenta/técnica.</li>
+      </ul>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Exemplo prático</div>
+      <p>Durante o levantamento de requisitos de um sistema de estoque, um estagiário percebe que ninguém definiu o que acontece quando o estoque de um produto chega a zero. Em vez de esperar que o analista perceba, ele registra a dúvida, sugere uma regra de negócio ("bloquear venda quando estoque = 0") e leva a proposta para validação — evitando que o problema apareça só na entrega.</p>
+    </div>
+
+    <div class="datasheet">
+      <div><div class="k">Metodologia</div><div class="v">Roda de discussão + estudo de caso</div></div>
+      <div><div class="k">Recursos</div><div class="v">Cases de equipes reais</div></div>
+      <div><div class="k">Avaliação</div><div class="v">Autoavaliação + feedback em grupo</div></div>
+      <div><div class="k">Duração</div><div class="v">2h</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AULA 07 ===================== -->
+<section class="slide" id="aula7">
+  <div class="container">
+    <div class="slide-head">
+      <div>
+        <span class="eyebrow">Aula 07 · Itens 5.1, 5.2 e 5.3</span>
+        <h2>Modelagem de Sistemas — Características, Definição e Tipos</h2>
+        <p class="objective">Definir modelagem de sistemas, reconhecer suas características e os principais tipos de modelo.</p>
+      </div>
+      <div class="big-num">07</div>
+    </div>
+
+    <div class="content-block">
+      <h3>Definição</h3>
+      <p>Modelar um sistema é criar uma representação simplificada da realidade — um "mapa" que ajuda a entender, comunicar e construir o sistema antes de codificá-lo.</p>
+    </div>
+
+    <div class="content-block">
+      <h3>Características de um bom modelo</h3>
+      <ul>
+        <li><strong>Clareza:</strong> qualquer pessoa da equipe entende sem ambiguidade.</li>
+        <li><strong>Consistência:</strong> não existem contradições entre diferentes partes do modelo.</li>
+        <li><strong>Completude:</strong> cobre todos os cenários relevantes, inclusive exceções.</li>
+      </ul>
+    </div>
+
+    <div class="content-block">
+      <h3>Tipos de modelagem</h3>
+      <ul>
+        <li><strong>Modelagem de negócio:</strong> processos e regras do negócio (ex.: Canvas, fluxogramas).</li>
+        <li><strong>Modelagem de dados:</strong> como as informações são estruturadas (conceitual, lógico, físico).</li>
+        <li><strong>Modelagem de processos:</strong> o fluxo de atividades (ex.: BPMN).</li>
+        <li><strong>Modelagem de objetos:</strong> classes e comportamento do sistema (UML).</li>
+      </ul>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Exemplo prático — os três níveis de um modelo de dados</div>
+      <table>
+        <tr><th>Nível</th><th>Como representa "Cliente"</th></tr>
+        <tr><td>Conceitual</td><td>Cliente tem Nome, Endereço e faz Pedidos (sem detalhes técnicos)</td></tr>
+        <tr><td>Lógico</td><td>Tabela CLIENTE(id, nome, cpf, endereco_id) — já com tipos de dado</td></tr>
+        <tr><td>Físico</td><td><code>CREATE TABLE cliente (id INT PK, nome VARCHAR(120), cpf CHAR(11))</code></td></tr>
+      </table>
+    </div>
+
+    <div class="datasheet">
+      <div><div class="k">Metodologia</div><div class="v">Expositiva com exemplos comparativos</div></div>
+      <div><div class="k">Recursos</div><div class="v">Slides, exemplos de modelos</div></div>
+      <div><div class="k">Avaliação</div><div class="v">Quadro comparativo em grupo</div></div>
+      <div><div class="k">Duração</div><div class="v">2h a 3h</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AULA 08 ===================== -->
+<section class="slide" id="aula8">
+  <div class="container">
+    <div class="slide-head">
+      <div>
+        <span class="eyebrow">Aula 08 · Item 6</span>
+        <h2>Projeção de Sistemas para Conectividade e Interoperabilidade</h2>
+        <p class="objective">Integrar sistemas orientados para a conectividade e a interoperabilidade entre plataformas.</p>
+        <div class="tags">
+          <span class="tag cap">Integrar sistemas orientados para conectividade e interoperabilidade</span>
+          <span class="tag cap">Definir tecnologias de acordo com requisitos não funcionais</span>
+        </div>
+      </div>
+      <div class="big-num">08</div>
+    </div>
+
+    <div class="content-block">
+      <h3>O que é interoperabilidade</h3>
+      <p>É a capacidade de sistemas diferentes — muitas vezes de empresas ou tecnologias diferentes — trocarem dados e funcionarem juntos, sem que o usuário perceba a "costura" entre eles.</p>
+    </div>
+
+    <div class="content-block">
+      <h3>APIs, integrações e protocolos</h3>
+      <ul>
+        <li><strong>API REST:</strong> forma mais comum de integração hoje, usando requisições HTTP (GET, POST, PUT, DELETE) e dados em JSON.</li>
+        <li><strong>Webhooks:</strong> um sistema "avisa" o outro automaticamente quando algo acontece (ex.: pagamento aprovado).</li>
+        <li><strong>Arquitetura orientada a serviços (SOA/microsserviços):</strong> o sistema é dividido em partes independentes que se comunicam entre si.</li>
+      </ul>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Exemplo prático</div>
+      <p><strong>Cenário:</strong> uma loja virtual precisa se integrar a um gateway de pagamento.</p>
+      <pre>POST /pagamentos
+{
+  "pedidoId": 4521,
+  "valor": 189.90,
+  "metodo": "pix"
+}
+
+Resposta do gateway:
+{
+  "status": "aprovado",
+  "transacaoId": "TXN-88213"
+}</pre>
+      <p style="margin-top:8px;">Depois da confirmação, o gateway envia um <strong>webhook</strong> para a loja avisando "pagamento aprovado", e o sistema da loja atualiza o status do pedido automaticamente — sem que ninguém precise consultar manualmente.</p>
+    </div>
+
+    <div class="datasheet">
+      <div><div class="k">Metodologia</div><div class="v">Expositiva + análise de caso real</div></div>
+      <div><div class="k">Recursos</div><div class="v">Exemplos de APIs, documentação REST</div></div>
+      <div><div class="k">Avaliação</div><div class="v">Esquema de integração entre 2 sistemas</div></div>
+      <div><div class="k">Duração</div><div class="v">2h a 3h</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AULA 09 ===================== -->
+<section class="slide" id="aula9">
+  <div class="container">
+    <div class="slide-head">
+      <div>
+        <span class="eyebrow">Aula 09 · Itens 7 e 7.1</span>
+        <h2>Modelagem de Negócios — Canvas</h2>
+        <p class="objective">Aplicar o Business Model Canvas para modelar o negócio que sustenta o sistema a ser desenvolvido.</p>
+      </div>
+      <div class="big-num">09</div>
+    </div>
+
+    <div class="content-block">
+      <h3>O que é modelagem de negócios</h3>
+      <p>Antes de definir requisitos técnicos, é preciso entender o negócio: quem paga, quem usa, qual problema resolve, como gera valor. O <strong>Canvas</strong> é a ferramenta mais usada para isso — um quadro visual com 9 blocos.</p>
+    </div>
+
+    <div class="content-block">
+      <h3>Estrutura do Canvas</h3>
+      <ul>
+        <li><strong>Proposta de valor</strong> — o que o produto resolve</li>
+        <li><strong>Segmento de clientes</strong> — para quem</li>
+        <li><strong>Canais</strong> — como o cliente chega até o produto</li>
+        <li><strong>Relacionamento com clientes</strong>, <strong>Fontes de receita</strong>, <strong>Recursos-chave</strong>, <strong>Atividades-chave</strong>, <strong>Parcerias-chave</strong> e <strong>Estrutura de custos</strong></li>
+      </ul>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Exemplo prático — Canvas de um app de aulas particulares</div>
+      <table>
+        <tr><th>Bloco</th><th>Conteúdo</th></tr>
+        <tr><td>Proposta de valor</td><td>Conectar alunos a professores particulares em até 24h</td></tr>
+        <tr><td>Segmento de clientes</td><td>Estudantes do ensino médio e universitários</td></tr>
+        <tr><td>Canais</td><td>App mobile, redes sociais, indicação</td></tr>
+        <tr><td>Fontes de receita</td><td>Comissão de 15% sobre cada aula agendada</td></tr>
+        <tr><td>Recursos-chave</td><td>Plataforma de agendamento e videochamada</td></tr>
+      </table>
+    </div>
+
+    <div class="datasheet">
+      <div><div class="k">Metodologia</div><div class="v">Oficina prática de preenchimento</div></div>
+      <div><div class="k">Recursos</div><div class="v">Template de Canvas, post-its/Miro</div></div>
+      <div><div class="k">Avaliação</div><div class="v">Canvas completo apresentado</div></div>
+      <div><div class="k">Duração</div><div class="v">2h a 3h</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AULA 10 ===================== -->
+<section class="slide" id="aula10">
+  <div class="container">
+    <div class="slide-head">
+      <div>
+        <span class="eyebrow">Aula 10 · Itens 8.1, 8.2 e 8.3</span>
+        <h2>Regra de Negócio</h2>
+        <p class="objective">Identificar e estruturar regras de negócio que orientam o comportamento do sistema.</p>
+        <div class="tags"><span class="tag cap">Identificar documentação técnica aplicada ao escopo do projeto</span></div>
+      </div>
+      <div class="big-num">10</div>
+    </div>
+
+    <div class="content-block">
+      <h3>Definição</h3>
+      <p>Regra de negócio é uma condição ou restrição que define como a empresa opera — independente de qual sistema for construído. Ela existe mesmo sem tecnologia (ex.: "todo cliente inadimplente não pode comprar a prazo").</p>
+    </div>
+
+    <div class="content-block">
+      <h3>Objetivo</h3>
+      <p>Garantir que o sistema respeite as políticas reais do negócio, evitando que a modelagem "invente" um comportamento que não corresponde à realidade da empresa.</p>
+    </div>
+
+    <div class="content-block">
+      <h3>Estrutura de uma regra de negócio</h3>
+      <p>A forma mais comum de escrever é no formato <strong>condição → ação</strong>: "Se [condição], então [ação/restrição]".</p>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Exemplo prático — regras de negócio de um e-commerce</div>
+      <ul>
+        <li><strong>RN01</strong> — Se o estoque do produto for igual a 0, então o botão de compra fica desabilitado.</li>
+        <li><strong>RN02</strong> — Se o valor do carrinho for maior que R$ 200, então o frete é gratuito.</li>
+        <li><strong>RN03</strong> — Se o cliente tiver 2 pedidos em atraso de pagamento, então novas compras a prazo são bloqueadas.</li>
+      </ul>
+    </div>
+
+    <div class="datasheet">
+      <div><div class="k">Metodologia</div><div class="v">Expositiva + redação de regras</div></div>
+      <div><div class="k">Recursos</div><div class="v">Estudo de caso de negócio</div></div>
+      <div><div class="k">Avaliação</div><div class="v">Lista de 5 regras de negócio</div></div>
+      <div><div class="k">Duração</div><div class="v">2h a 3h</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AULA 11 ===================== -->
+<section class="slide" id="aula11">
+  <div class="container">
+    <div class="slide-head">
+      <div>
+        <span class="eyebrow">Aula 11 · Itens 9.1, 9.2 e 9.3</span>
+        <h2>Requisitos de Sistemas I — Regra de Negócio, RF e RNF</h2>
+        <p class="objective">Identificar requisitos funcionais e não funcionais, relacionando-os às regras de negócio já levantadas.</p>
+        <div class="tags">
+          <span class="tag cap">Identificar requisitos funcionais e não funcionais</span>
+          <span class="tag cap">Reconhecer requisitos de qualidade, integridade, usabilidade e segurança</span>
+        </div>
+      </div>
+      <div class="big-num">11</div>
+    </div>
+
+    <div class="content-block">
+      <h3>Regra de negócio x Requisito Funcional x Requisito Não Funcional</h3>
+      <p>A <strong>regra de negócio</strong> existe independente do sistema. O <strong>Requisito Funcional (RF)</strong> descreve <em>o que o sistema deve fazer</em> — uma funcionalidade concreta. O <strong>Requisito Não Funcional (RNF)</strong> descreve <em>como</em> o sistema deve se comportar em termos de qualidade: desempenho, segurança, usabilidade, disponibilidade, integridade da informação.</p>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Exemplo prático — sistema de biblioteca</div>
+      <table>
+        <tr><th>Tipo</th><th>Código</th><th>Descrição</th></tr>
+        <tr><td>Regra de negócio</td><td>RN01</td><td>Um aluno pode ter no máximo 3 livros emprestados</td></tr>
+        <tr><td>Requisito Funcional</td><td>RF01</td><td>O sistema deve permitir registrar o empréstimo de um livro</td></tr>
+        <tr><td>Requisito Funcional</td><td>RF02</td><td>O sistema deve bloquear novo empréstimo se o aluno já tiver 3 livros</td></tr>
+        <tr><td>RNF · Desempenho</td><td>RNF01</td><td>A busca por livro deve responder em até 2 segundos</td></tr>
+        <tr><td>RNF · Segurança</td><td>RNF02</td><td>Somente bibliotecários autenticados podem excluir registros</td></tr>
+        <tr><td>RNF · Usabilidade</td><td>RNF03</td><td>O cadastro de empréstimo deve ser concluído em no máximo 3 cliques</td></tr>
+        <tr><td>RNF · Disponibilidade</td><td>RNF04</td><td>O sistema deve estar disponível 99% do tempo em horário de funcionamento</td></tr>
+      </table>
+    </div>
+
+    <div class="datasheet">
+      <div><div class="k">Metodologia</div><div class="v">Expositiva + classificação de requisitos</div></div>
+      <div><div class="k">Recursos</div><div class="v">Estudo de caso, planilha de requisitos</div></div>
+      <div><div class="k">Avaliação</div><div class="v">Lista de requisitos classificados</div></div>
+      <div><div class="k">Duração</div><div class="v">2h a 3h</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AULA 12 ===================== -->
+<section class="slide" id="aula12">
+  <div class="container">
+    <div class="slide-head">
+      <div>
+        <span class="eyebrow">Aula 12 · Item 9.4</span>
+        <h2>Requisitos de Sistemas II — Técnicas de Análise de Requisitos</h2>
+        <p class="objective">Interpretar requisitos levantados e aplicar técnicas para analisá-los, priorizá-los e documentá-los.</p>
+        <div class="tags">
+          <span class="tag cap">Interpretar requisitos levantados para desenvolvimento de sistemas</span>
+          <span class="tag cap">Definir tecnologias de acordo com requisitos não funcionais</span>
+        </div>
+      </div>
+      <div class="big-num">12</div>
+    </div>
+
+    <div class="content-block">
+      <h3>Técnicas de elicitação</h3>
+      <p><strong>Entrevista</strong> (individual, aprofundada), <strong>questionário</strong> (várias pessoas, rápido), <strong>observação</strong> (ver o processo acontecendo) e <strong>brainstorming</strong> (gerar requisitos em grupo).</p>
+    </div>
+
+    <div class="content-block">
+      <h3>Priorização — MoSCoW</h3>
+      <p><strong>M</strong>ust have (essencial) · <strong>S</strong>hould have (importante, mas não bloqueia) · <strong>C</strong>ould have (desejável) · <strong>W</strong>on't have (fora do escopo por ora).</p>
+    </div>
+
+    <div class="content-block">
+      <h3>Documento de Especificação de Requisitos (ERS)</h3>
+      <p>Documento técnico que reúne todos os requisitos levantados, organizados e priorizados — é a "planta baixa" oficial que orienta a equipe de desenvolvimento.</p>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Exemplo prático — priorização MoSCoW de um app de biblioteca</div>
+      <table>
+        <tr><th>Requisito</th><th>Prioridade</th></tr>
+        <tr><td>Registrar empréstimo de livro</td><td>Must have</td></tr>
+        <tr><td>Notificar aluno por e-mail antes do vencimento</td><td>Should have</td></tr>
+        <tr><td>Recomendar livros por histórico de leitura</td><td>Could have</td></tr>
+        <tr><td>Integração com redes sociais</td><td>Won't have (nesta versão)</td></tr>
+      </table>
+      <p style="margin-top:8px;"><strong>Tecnologia definida a partir do RNF01</strong> (busca em até 2s): a equipe opta por um banco de dados indexado por título e autor em vez de busca sequencial em planilha.</p>
+    </div>
+
+    <div class="datasheet">
+      <div><div class="k">Metodologia</div><div class="v">Oficina — mini documento de requisitos</div></div>
+      <div><div class="k">Recursos</div><div class="v">Modelo de ERS, tabela MoSCoW</div></div>
+      <div><div class="k">Avaliação</div><div class="v">Documento RF + RNF priorizado</div></div>
+      <div><div class="k">Duração</div><div class="v">2h a 3h</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AULA 13 ===================== -->
+<section class="slide" id="aula13">
+  <div class="container">
+    <div class="slide-head">
+      <div>
+        <span class="eyebrow">Aula 13 · Itens 10 e 10.1</span>
+        <h2>Autonomia — Consequências Favoráveis e Desfavoráveis</h2>
+        <p class="objective">Refletir sobre a autonomia profissional e seu impacto no trabalho em equipe e nos projetos de sistemas.</p>
+      </div>
+      <div class="big-num">13</div>
+    </div>
+
+    <div class="content-block">
+      <h3>O que é autonomia no contexto de TI</h3>
+      <p>É a capacidade de tomar decisões e executar tarefas sem depender de aprovação constante — mas dentro dos limites combinados com a equipe e o escopo do projeto.</p>
+    </div>
+
+    <div class="content-block">
+      <h3>Consequências favoráveis</h3>
+      <ul>
+        <li>Agilidade na entrega de tarefas simples</li>
+        <li>Maior senso de responsabilidade e protagonismo</li>
+        <li>Aprendizado mais rápido por tentativa e correção</li>
+      </ul>
+    </div>
+
+    <div class="content-block">
+      <h3>Consequências desfavoráveis</h3>
+      <ul>
+        <li>Retrabalho quando a decisão não é alinhada com o time</li>
+        <li>Riscos ao projeto (ex.: mudar algo que afeta outras partes do sistema)</li>
+        <li>Desalinhamento com regras de negócio já definidas</li>
+      </ul>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Exemplo prático</div>
+      <p>Um desenvolvedor, de forma autônoma, altera a estrutura de uma tabela do banco de dados para "melhorar" o desempenho, sem avisar o time. Resultado: dois colegas que dependiam da estrutura antiga têm suas telas quebradas — a autonomia foi positiva na intenção, mas desfavorável por falta de comunicação. O equilíbrio ideal seria: agir com autonomia na solução técnica, mas comunicar a mudança antes de aplicá-la.</p>
+    </div>
+
+    <div class="datasheet">
+      <div><div class="k">Metodologia</div><div class="v">Estudo de caso + debate orientado</div></div>
+      <div><div class="k">Recursos</div><div class="v">Cases de projetos reais</div></div>
+      <div><div class="k">Avaliação</div><div class="v">Texto reflexivo curto</div></div>
+      <div><div class="k">Duração</div><div class="v">2h</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AULA 14 ===================== -->
+<section class="slide" id="aula14">
+  <div class="container">
+    <div class="slide-head">
+      <div>
+        <span class="eyebrow">Aula 14 · Integração de todo o conteúdo</span>
+        <h2>Projeto Integrador e Avaliação Final</h2>
+        <p class="objective">Aplicar de forma integrada UX, organização de dados, UML, modelagem de negócio, regras de negócio e requisitos na modelagem completa de um sistema.</p>
+      </div>
+      <div class="big-num">14</div>
+    </div>
+
+    <div class="content-block">
+      <h3>Roteiro do projeto</h3>
+      <ol class="steps-list">
+        <li>Escolha de um problema de negócio (fornecido ou definido pelo grupo)</li>
+        <li>Elaboração do Canvas do negócio</li>
+        <li>Levantamento de regras de negócio e requisitos (RF/RNF)</li>
+        <li>Elaboração de persona e jornada do usuário (UX)</li>
+        <li>Modelagem em UML (casos de uso e classes) em ferramenta digital</li>
+        <li>Proposta de integração/interoperabilidade com outros sistemas</li>
+      </ol>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Exemplo prático de tema para o projeto</div>
+      <p><strong>Sistema de Agendamento Odontológico</strong> — o grupo constrói o Canvas do negócio (clínica pequena, receita por consulta), define regras de negócio ("paciente não pode faltar 2x sem justificativa"), classifica requisitos (RF: agendar consulta; RNF: sistema disponível 99% do tempo), cria a persona (paciente que agenda pelo celular), modela o caso de uso "Agendar Consulta" em UML e propõe a integração com um sistema de lembrete via WhatsApp (webhook).</p>
+    </div>
+
+    <div class="content-block">
+      <h3>Rubrica de avaliação final</h3>
+      <table class="rubric-table">
+        <tr><th>Critério</th><th>Insuficiente</th><th>Satisfatório</th><th>Excelente</th></tr>
+        <tr><td>UX (persona/jornada)</td><td>Ausente/incompleto</td><td>Presente e coerente</td><td>Aprofundado, com pesquisa</td></tr>
+        <tr><td>Regras de negócio</td><td>Pouco claras</td><td>Bem definidas</td><td>Rastreáveis aos requisitos</td></tr>
+        <tr><td>Requisitos (RF/RNF)</td><td>Confusão entre tipos</td><td>Classificação correta</td><td>Classificados e priorizados</td></tr>
+        <tr><td>Modelagem UML</td><td>Diagrama incompleto</td><td>Diagrama correto</td><td>Correto e bem documentado</td></tr>
+        <tr><td>Interoperabilidade</td><td>Não abordada</td><td>Proposta simples</td><td>Tecnicamente justificada</td></tr>
+        <tr><td>Postura (iniciativa/autonomia)</td><td>Passiva</td><td>Participativa</td><td>Proativa e alinhada ao time</td></tr>
+      </table>
+    </div>
+
+    <div class="datasheet">
+      <div><div class="k">Metodologia</div><div class="v">Trabalho em grupo + apresentação</div></div>
+      <div><div class="k">Recursos</div><div class="v">Todas as ferramentas do curso</div></div>
+      <div><div class="k">Avaliação</div><div class="v">Pacote de modelagem + apresentação</div></div>
+      <div><div class="k">Duração</div><div class="v">3h a 4h</div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="container">
+    <div class="stamp2">
+      <b>UC 3 · MODELAGEM DE SISTEMAS</b> — Curso Técnico em Desenvolvimento de Sistemas<br>
+      14 aulas · Projeto integrador final
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Voltar ao topo">↑</button>
+
+</body>
+</html>
